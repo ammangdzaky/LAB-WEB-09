@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Card Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🎮 UNO GAME 🎮</h1>
+        </div>
+
+        <div class="game-info">
+            <div class="info-box">💰 Saldo: $<span id="balance">5000</span></div>
+            <div class="info-box">🎯 Taruhan: $<span id="bet">0</span></div>
+            <div class="info-box">🔄 Giliran: <span id="turn">-</span></div>
+            <div class="info-box">🎴 Kartu Deck: <span id="deckCount">108</span></div>
+        </div>
+
+        <div class="game-board">
+            <div class="bot-hand" id="botHand"></div>
+            
+            <div class="center-area">
+                <div class="deck" id="deck" onclick="drawCard()">UNO</div>
+                <div id="discardPile"></div>
+            </div>
+
+            <div class="player-hand" id="playerHand"></div>
+        </div>
+
+        <div class="message-log" id="messageLog"></div>
+    </div>
+
+    <div class="uno-button" id="unoButton" onclick="callUno()">UNO!</div>
+
+    <div class="modal" id="betModal">
+        <div class="modal-content">
+            <h2>Masukkan Taruhan</h2>
+            <p>Saldo Anda: $<span id="modalBalance">5000</span></p>
+            <input type="number" id="betInput" placeholder="Minimal $100" min="100">
+            <button onclick="startGame()">Mulai Permainan</button>
+        </div>
+    </div>
+
+    <div class="modal" id="colorModal">
+        <div class="modal-content">
+            <h2>Pilih Warna</h2>
+            <div class="color-picker">
+                <div class="color-option" style="background: #e74c3c;" onclick="chooseColor('red')"></div>
+                <div class="color-option" style="background: #3498db;" onclick="chooseColor('blue')"></div>
+                <div class="color-option" style="background: #2ecc71;" onclick="chooseColor('green')"></div>
+                <div class="color-option" style="background: #f1c40f;" onclick="chooseColor('yellow')"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content">
+            <h2 id="gameOverTitle">Game Over</h2>
+            <p id="gameOverMessage"></p>
+            <button onclick="resetGame()">Main Lagi</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+</html
